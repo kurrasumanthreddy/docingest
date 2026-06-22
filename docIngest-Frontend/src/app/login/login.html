@@ -1,0 +1,35 @@
+<div class="auth-container">
+  <div class="auth-box">
+    <div class="auth-header">
+      <img src="https://flowbite.com/docs/images/logo.svg" alt="Logo">
+      <h2>Sign in to your account</h2>
+      <p>Welcome to our platform</p>
+    </div>
+
+    <form [formGroup]="form" (ngSubmit)="onSubmit()">
+      <mat-form-field appearance="outline" class="full-width" [ngClass]="{ 'invalid': isInvalid('email') }">
+        <mat-label>Email</mat-label>
+        <input matInput type="email" formControlName="email">
+        <mat-icon matSuffix>mail</mat-icon>
+        <mat-error *ngIf="isInvalid('email')">Please enter a valid email address</mat-error>
+      </mat-form-field>
+
+      <mat-form-field appearance="outline" class="full-width" [ngClass]="{ 'invalid': isInvalid('password') }">
+        <mat-label>Password</mat-label>
+        <input matInput [type]="hidePassword ? 'password' : 'text'" formControlName="password">
+        <button mat-icon-button matSuffix type="button" (click)="togglePassword()">
+          <mat-icon>{{ hidePassword ? 'visibility_off' : 'visibility' }}</mat-icon>
+        </button>
+        <mat-error *ngIf="isInvalid('password')">Password is required (min 6 characters)</mat-error>
+      </mat-form-field>
+
+      <button mat-raised-button color="primary" class="submit-btn" [disabled]="form.invalid">
+        Sign in
+      </button>
+
+      <p class="switch-msg">
+        Don’t have an account? <a routerLink="/register">Register here</a>
+      </p>
+    </form>
+  </div>
+</div>

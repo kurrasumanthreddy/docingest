@@ -1,0 +1,166 @@
+.flowchart-panel {
+  padding: 2rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.btn-start {
+  background: linear-gradient(to right, #4f46e5, #06b6d4);
+  border: none;
+  color: white;
+  padding: 0.75rem 1.5rem;
+  border-radius: 8px;
+  font-weight: 600;
+  cursor: pointer;
+  margin-bottom: 1.5rem;
+  transition: 0.3s ease;
+}
+
+.btn-start:hover {
+  background: linear-gradient(to right, #4338ca, #0ea5e9);
+}
+
+.flowchart-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2rem;
+}
+
+.step-wrapper {
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+  position: relative;
+}
+
+.flow-step {
+  position: relative;
+  display: flex;
+  align-items: center;
+  background: #f8fafc;
+  border-left: 6px solid #dbeafe;
+  padding: 1rem 1.5rem;
+  border-radius: 12px;
+  width: 360px;
+  transition: 0.4s ease;
+  cursor: pointer;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+}
+
+.flow-step:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.08);
+}
+
+.flow-step.inprogress {
+  border-left: 6px solid #facc15;
+  background: #fef3c7;
+}
+.flow-step.error {
+  border-left: 6px solid #dc2626; /* Tailwind red-600 */
+  background: #fee2e2; /* Tailwind red-200 */
+  color: #b91c1c; /* Tailwind red-700 */
+  box-shadow: 0 4px 10px rgba(220, 38, 38, 0.3);
+}
+
+.flow-step.error .icon {
+  color: #b91c1c;
+}
+
+.flow-step.error:hover {
+  box-shadow: 0 10px 20px rgba(220, 38, 38, 0.5);
+  transform: translateY(-4px);
+}
+
+.flow-step.done {
+  border-left: 6px solid #4f46e5;
+  background: #e0f2fe;
+}
+
+.icon {
+  font-size: 28px;
+  color: #4f46e5;
+  margin-right: 1rem;
+}
+
+.step-text {
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: #1f2937;
+}
+
+.flow-line {
+  width: 3px;
+  height: 30px;
+  background: #c7d2fe;
+  border-radius: 6px;
+}
+
+.step-details {
+  background: white;
+  padding: 1rem 1.25rem;
+  border-left: 4px solid #06b6d4;
+  border-radius: 10px;
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.06);
+  animation: fadeUp 0.4s ease-in-out;
+  max-width: 300px;
+}
+
+.step-details h4 {
+  margin-bottom: 0.5rem;
+  color: #4f46e5;
+}
+.step-details p {
+  font-size: 0.9rem;
+  margin: 0.25rem 0;
+  color: #374151;
+}
+.step-details button {
+  margin-top: 0.5rem;
+  padding: 0.4rem 0.8rem;
+  background: transparent;
+  border: 1px solid #4f46e5;
+  color: #4f46e5;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: 500;
+  transition: 0.3s;
+}
+.step-details button:hover {
+  background: #4f46e5;
+  color: white;
+}
+
+.hover-tooltip {
+  display: none;
+  position: absolute;
+  top: -90px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #111827;
+  color: white;
+  padding: 0.5rem;
+  font-size: 0.75rem;
+  border-radius: 6px;
+  z-index: 1000;
+  white-space: nowrap;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.15);
+}
+
+.flow-step:hover .hover-tooltip {
+  display: block;
+}
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+

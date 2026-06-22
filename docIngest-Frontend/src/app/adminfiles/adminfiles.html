@@ -1,0 +1,61 @@
+<div class="doc-container">
+  <h2><span class="emoji">📂</span> Document Repository</h2>
+
+  <table class="styled-table">
+    <thead>
+      <tr>
+        <th>Name</th>
+        <th>
+          Source
+          <select [(ngModel)]="sourceFilter" (change)="applyFilters()">
+            <option value="">All</option>
+            <option *ngFor="let src of sources" [value]="src">{{ src }}</option>
+          </select>
+        </th>
+        <th>
+          Type
+          <select [(ngModel)]="typeFilter" (change)="applyFilters()">
+            <option value="">All</option>
+            <option *ngFor="let type of types" [value]="type">{{ type }}</option>
+          </select>
+        </th>
+        <th>
+          Status
+          <select [(ngModel)]="statusFilter" (change)="applyFilters()">
+            <option value="">All</option>
+            <option *ngFor="let st of statuses" [value]="st">{{ st }}</option>
+          </select>
+        </th>
+        <th>
+          Confidence
+          <button (click)="toggleSort()" class="sort-btn">
+            {{ sortAsc ? '🔼' : '🔽' }}
+          </button>
+        </th>
+        <th>Download</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let doc of paginatedDocs()">
+        <td>{{ doc.FileName }}</td>
+        <td>{{ doc.Source }}</td>
+        <td><span class="badge type"> {{doc.Type ?? 'N/A'}}</span></td>
+        <td><span class="badge status">{{ doc.Status }}</span></td>
+        <td>
+        {{ doc.Confidence != null ? (doc.Confidence | number: '1.0-2') + '%' : '-' }}
+        </td>
+
+        <td>
+          <a [href]="doc.BlobUrl" target="_blank" class="btn-download">⬇</a>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+
+  <!-- Pagination Controls -->
+  <div class="pagination">
+    <button [disabled]="currentPage === 1" (click)="prevPage()">Prev</button>
+    <span>Page {{ currentPage }} / {{ totalPages() }}</span>
+    <button [disabled]="currentPage === totalPages()" (click)="nextPage()">Next</button>
+  </div>
+</div>

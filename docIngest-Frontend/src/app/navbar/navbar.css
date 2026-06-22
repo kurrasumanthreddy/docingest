@@ -1,0 +1,98 @@
+.upload-navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem 2rem;
+  background: #ffffff;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.05);
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+.upload-left {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+}
+
+
+.upload-logo {
+  font-size: 1.7rem;
+  font-weight: 800;
+  background: linear-gradient(to right, #4f46e5, #06b6d4);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: #4f46e5;
+  cursor: pointer;
+}
+
+.upload-nav-btn {
+  background: none;
+  border: none;
+  color: #1466e9;
+  font-weight: 600;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: color 0.3s ease;
+}
+
+.upload-nav-btn:hover {
+  color: #4f46e5;
+}
+
+.upload-profile {
+  position: relative;
+  cursor: pointer;
+  background-color: #f9fafb;
+  padding: 0.5rem 1rem;
+  border-radius: 999px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  transition: background 0.3s ease;
+}
+
+.upload-profile:hover {
+  background-color: #eef4ff;
+}
+
+
+.dropdown-menu {
+  position: absolute;
+  right: 0;
+  top: 110%;
+  background: #ffffff;
+  border-radius: 10px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+  padding: 0.75rem 1rem;
+  z-index: 100;
+}
+
+.logout-btn {
+  color: #ef4444 !important;
+  font-weight: 600;
+}
+/* Ensure icon aligns vertically with text */
+
+
+/* Move the "User List" button to the right section visually */
+.upload-profile .upload-nav-btn:first-child {
+  margin-right: 0.75rem;
+}
+
+
+.username {
+  font-weight: 600;
+  color: #4b5563;
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.user-icon {
+  font-size: 1.25rem;
+  color: #4b5563;
+  line-height: 1;
+}
+

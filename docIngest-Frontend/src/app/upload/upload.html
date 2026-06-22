@@ -1,0 +1,49 @@
+<div class="upload-wrapper">
+  <app-navbar></app-navbar>
+
+  <main class="upload-split">
+    <section class="flowchart-panel">
+      <app-uploaddataflow [flowSteps]="flowSteps"></app-uploaddataflow>
+    </section>
+
+    <section class="upload-panel">
+      <h2>Upload Documents</h2>
+
+      <div
+        class="upload-box"
+        (dragover)="onDragOver($event)"
+        (drop)="onDrop($event)"
+        (click)="fileInput.click()"
+      >
+        <span class="material-icons upload-icon">cloud_upload</span>
+        <p>Drag & Drop here or click to upload</p>
+        <input type="file" #fileInput hidden (change)="onFileChange($event)" multiple />
+      </div>
+
+      <div *ngIf="uploadedFiles.length > 0" class="file-preview">
+        <h4>Uploaded Files:</h4>
+        <ul>
+          <li *ngFor="let file of uploadedFiles">{{ file.name }}</li>
+        </ul>
+      </div>
+
+      <div *ngIf="downloadUrl && uploadedFileName">
+        <p>
+          <strong>Uploaded:</strong>
+          <a [href]="downloadUrl" target="_blank" rel="noopener">{{ uploadedFileName }}</a>
+        </p>
+      </div>
+
+      <button class="connect-btn" (click)="openEmailConnector()">
+        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSt5j20cy6nP068DPAQvzLz2dFjFdzkk5DwEA&s" alt="Gmail Icon" class="gmail-icon">
+        Connect to Mailbox
+      </button>
+
+      <app-gmail-documents
+        *ngIf="showEmailModal"
+        [userId]="userId ||''"
+        (close)="closeEmailConnector()"
+      ></app-gmail-documents>
+    </section>
+  </main>
+</div>

@@ -1,0 +1,183 @@
+.document-wrapper {
+  background: linear-gradient(135deg, #f5f7fa, #c3cfe2);
+  padding: 30px;
+  border-radius: 16px;
+  max-width: 1400px;
+  margin: auto;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  animation: fadeIn 0.5s ease-in-out;
+}
+
+h2 {
+  text-align: center;
+  margin-bottom: 20px;
+  color: #333;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  border-radius: 8px;
+  overflow: hidden;
+  background-color: white;
+}
+
+thead {
+  background-color: #0280ff;
+  color: white;
+}
+
+th, td {
+  padding: 12px 15px;
+  text-align: left;
+}
+
+tbody tr {
+  transition: background-color 0.2s;
+}
+
+tbody tr:hover {
+  background-color: #f1f1f1;
+}
+
+a {
+  color: #007bff;
+  text-decoration: none;
+  font-weight: 500;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+.actions-cell button,
+.actions-cell select {
+  margin-right: 6px;
+  padding: 5px 10px;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  font-size: 0.85rem;
+  transition: all 0.2s;
+}
+
+.actions-cell button:disabled,
+.actions-cell select:disabled {
+  background-color: #ccc;
+  cursor: not-allowed;
+}
+
+.actions-cell button:not(:disabled):hover {
+  background-color: #037ffc;
+  color: white;
+}
+
+.pagination {
+  text-align: center;
+  margin-top: 20px;
+}
+
+.pagination button {
+  background-color: white;
+  border: 1px solid #3a88d6;
+  margin: 0 5px;
+  padding: 6px 12px;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.pagination .active,
+.pagination button:hover {
+  background-color: #077cf1;
+  color: white;
+}
+
+.status-ingested {
+  color: #0b81e2;
+  font-weight: bold;
+}
+
+.status-extracted {
+  color: #9c27b0;
+  font-weight: bold;
+}
+
+.status-classified {
+  color: #4caf50;
+  font-weight: bold;
+}
+
+.status-routed {
+  color: #ff9800;
+  font-weight: bold;
+}
+
+.status-error {
+  color: #f44336;
+  font-weight: bold;
+}
+
+.status-review {
+  color: #607d8b;
+  font-weight: bold;
+}
+.actions-cell button {
+  margin-right: 6px;
+  padding: 6px 12px;
+  border: none;
+  border-radius: 5px;
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: background-color 0.3s ease, color 0.3s ease;
+  color: white;
+}
+
+/* Reclassify button - blue */
+.actions-cell button:nth-child(1) {
+  background-color: #1976d2; /* Blue */
+}
+.actions-cell button:nth-child(1):hover:not(:disabled) {
+  background-color: #115293;
+}
+
+/* Reextract button - green */
+.actions-cell button:nth-child(2) {
+  background-color: #388e3c; /* Green */
+}
+.actions-cell button:nth-child(2):hover:not(:disabled) {
+  background-color: #27632a;
+}
+
+/* Disabled button style */
+.actions-cell button:disabled {
+  background-color: #b0b0b0 !important;
+  cursor: not-allowed;
+  color: #666666;
+}
+
+/* Select dropdown */
+.actions-cell select {
+  padding: 5px 10px;
+  border-radius: 5px;
+  border: 1px solid #ccc;
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: border-color 0.3s ease;
+}
+
+.actions-cell select:disabled {
+  background-color: #eee;
+  cursor: not-allowed;
+  color: #999;
+}
+
+.actions-cell select:hover:not(:disabled) {
+  border-color: #1976d2;
+}
+
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}

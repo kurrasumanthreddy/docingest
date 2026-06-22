@@ -1,0 +1,10 @@
+<div class="toast-container">
+  <div
+    *ngFor="let msg of messages"
+    class="toast-message"
+    [ngClass]="msg.type"
+  >
+    <span>{{ msg.message }}</span>
+    <button class="close-btn" (click)="closeToast(msg)">×</button>
+  </div>
+</div>

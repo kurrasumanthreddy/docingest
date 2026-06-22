@@ -1,0 +1,59 @@
+<app-navbar></app-navbar>
+<div class="document-wrapper">
+  <h2>User Documents</h2>
+
+  <table *ngIf="paginatedDocs.length">
+    <thead>
+      <tr>
+        <th>Document Name</th>
+        <th>Upload Date</th>
+        <th>Source</th>
+        <th>Status</th>
+        <th>Type</th>
+        <th>Confidence</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let doc of paginatedDocs">
+        <td>
+          <a [href]="doc.BlobUrl" target="_blank" download>{{ doc.FileName }}</a>
+        </td>
+        <td>{{ doc.UploadDate }}</td>
+        <td>{{ doc.Source }}</td>
+        <td [ngClass]="getStatusClass(doc.Status)">{{ doc.Status }}</td>
+        <td>{{ doc.Type != null ? doc.Type : "-"}}</td>
+        <td>{{ doc.Confidence != null ? doc.Confidence : 0 }}%</td>
+        <td class="actions-cell">
+          <button
+            (click)="reclassify(doc)"
+            [disabled]="isActionDisabled(doc.Status)">
+            Reclassify
+          </button>
+
+          <button
+            (click)="reextract(doc)"
+            [disabled]="isActionDisabled(doc.Status)">
+            Reextract
+          </button>
+
+          <select
+            [disabled]="!isRouteEnabled(doc.Status)"
+            (change)="onRouteSelect(doc, $event)">
+            <option value="">Route To</option>
+            <option *ngFor="let option of routeOptions" [value]="option">{{ option }}</option>
+          </select>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="pagination" *ngIf="documents.length > pageSize">
+    <button
+      *ngFor="let p of [].constructor(totalPages()); let i = index"
+      [class.active]="currentPage === i + 1"
+      (click)="setPage(i + 1)">
+      {{ i + 1 }}
+    </button>
+  </div>
+</div>

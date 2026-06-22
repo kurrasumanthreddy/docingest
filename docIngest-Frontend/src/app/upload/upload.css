@@ -1,0 +1,225 @@
+.upload-wrapper {
+  position: relative;
+  overflow: hidden;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+.gmail-popup-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(15, 15, 15, 0.75);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 9999;
+  backdrop-filter: blur(3px);
+}
+
+.upload-wrapper::before {
+  content: '';
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(135deg, #e0f7fa, #fce7f3, #fef9c3, #e0f2fe);
+  background-size: 400% 400%;
+  animation: gradientShift 18s ease infinite;
+  z-index: -1;
+  filter: brightness(0.95);
+}
+
+@keyframes gradientShift {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+.upload-navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem 2rem;
+  background: #ffffff;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.05);
+  position: sticky;
+  top: 0;
+}
+.upload-logo {
+  font-size: 1.7rem;
+  font-weight: 800;
+  background: linear-gradient(to right, #09dcf8, #06b6d4);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: #09dcf8; /* fallback for unsupported browsers */
+  cursor: pointer;
+}
+.upload-nav-btn {
+  background: none;
+  border: none;
+  color: #374151;
+  font-weight: 600;
+  font-size: 1rem;
+  cursor: pointer;
+}
+.upload-nav-btn:hover {
+  color: #4f46e5;
+}
+.upload-split {
+  display: flex;
+  padding: 2rem;
+  gap: 2rem;
+  flex-wrap: nowrap;
+}
+.flowchart-panel,
+.upload-panel {
+  flex: 1;
+  background: #fff;
+  border-radius: 16px;
+  padding: 2rem;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.05);
+  min-width: 0;
+}
+
+/* Flowchart */
+.flowchart-container {
+  margin-top: 2rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.flow-step {
+  display: flex;
+  align-items: center;
+  background: linear-gradient(120deg, #fdf2f8, #e0f7fa);
+  border-left: 6px solid #09dcf8;
+  padding: 1rem 1.5rem;
+  border-radius: 12px;
+  width: 100%;
+  max-width: 360px;
+  margin: 0.5rem 0;
+  animation: bounceIn 0.6s ease forwards;
+  transition: transform 0.3s ease, background 0.3s ease;
+  box-shadow: 0 6px 14px rgba(124, 58, 237, 0.1);
+}
+/* .flow-step:hover {
+  background: #f5f3ff;
+  transform: scale(1.05);
+} */
+.flow-step:hover:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 10px 30px rgba(230, 226, 177, 0.2);
+  background-color: #eef4ff;
+  border-left: 4px solid #09dcf8;
+}
+.icon {
+  font-size: 28px;
+  margin-right: 1rem;
+  color: #09dcf8;
+}
+.step-text {
+  font-size: 1.1rem;
+  font-weight: 600;
+}
+.flow-line {
+  width: 4px;
+  height: 30px;
+  background: #ddd6fe;
+  border-radius: 4px;
+}
+
+/* Upload Panel */
+.upload-box {
+  border: 2px dashed #09dcf8;
+  border-radius: 16px;
+  padding: 3rem;
+  text-align: center;
+  cursor: pointer;
+  background-color: #f3f4f6;
+  transition: all 0.4s ease;
+}
+.upload-box:hover {
+  background-color: #eef4ff;
+  transform: scale(1.02);
+  border-color: #6adcf0;
+}
+.upload-icon {
+  font-size: 48px;
+  color: #09dcf8;
+  margin-bottom: 0.75rem;
+}
+
+/* File Preview */
+.file-preview {
+  margin-top: 1.5rem;
+}
+.file-preview ul {
+  padding-left: 1.25rem;
+}
+.file-preview li {
+  margin: 0.4rem 0;
+  color: #374151;
+}
+
+/* Progress Bar */
+.progress-bar-container {
+  background-color: #e5e7eb;
+  height: 14px;
+  border-radius: 12px;
+  margin-top: 1rem;
+  overflow: hidden;
+}
+.progress-bar {
+  height: 100%;
+  background: linear-gradient(to right, #4f46e5, #06b6d4);
+  transition: width 0.4s ease;
+}
+.gmail-icon {
+  width: 24px;
+  height: 24px;
+}
+
+/* Connect & Submit Buttons */
+.connect-btn,
+.submit-btn {
+  margin-top: 1.25rem;
+  background: linear-gradient(to right, #0dcef0, #d0cef5);
+  border: none;
+  color: white;
+  font-weight: 600;
+  padding: 0.9rem 2rem;
+  border-radius: 12px;
+  font-size: 1rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  box-shadow: 0 8px 20px rgba(79, 70, 229, 0.3);
+  transition: all 0.3s ease;
+}
+.connect-btn:hover,
+.submit-btn:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 26px rgba(79, 70, 229, 0.4);
+}
+
+/* Animation */
+@keyframes bounceIn {
+  from {
+    transform: scale(0.9);
+    opacity: 0;
+  }
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .upload-split {
+    flex-direction: column;
+  }
+}

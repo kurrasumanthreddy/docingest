@@ -1,0 +1,49 @@
+<div class="popup-container">
+  <div class="popup-box">
+
+    <button class="close-btn" (click)="closeModal()">×</button>
+
+    <h3>📥 Gmail Attachments</h3>
+
+    <div *ngIf="loading">⏳ Loading attachments...</div>
+
+    <div *ngIf="errorMessage" class="error-msg">{{ errorMessage }}</div>
+
+    <div *ngIf="needsAuth" class="auth-instruction">
+      Please complete Gmail authorization in the new tab.
+    </div>
+
+    <div *ngIf="attachments.length > 0 && !loading" class="attachments-container">
+
+      <div class="left-side">
+        <h4><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSt5j20cy6nP068DPAQvzLz2dFjFdzkk5DwEA&s" alt="Gmail Icon" class="gmail-icon" /> Attachments from Gmail</h4>
+        <ul>
+          <li *ngFor="let att of attachments">📄 {{ att.fileName }}</li>
+        </ul>
+      </div>
+
+      <div class="right-side">
+        <h4>Upload Status</h4>
+        <ul>
+          <li *ngFor="let att of attachments">
+            <strong>{{ att.fileName }}:</strong>
+            <span [ngClass]="{
+              'status-uploaded': uploadStatuses[att.fileName] === 'Uploaded',
+              'status-failed': uploadStatuses[att.fileName] === 'Upload Failed',
+              'status-pending': uploadStatuses[att.fileName].startsWith('Uploading')
+            }">{{ uploadStatuses[att.fileName] || 'Not uploaded' }}</span>
+          </li>
+        </ul>
+        <button class="upload-btn" (click)="uploadAll()" [disabled]="loading || !attachments.length">
+          Upload All
+        </button>
+      </div>
+
+    </div>
+
+    <div *ngIf="!attachments.length && !loading && !errorMessage">
+      No attachments found.
+    </div>
+
+  </div>
+</div>

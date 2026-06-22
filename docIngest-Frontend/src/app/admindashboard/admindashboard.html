@@ -1,0 +1,141 @@
+<div class="admin-container">
+  <aside class="sidebar">
+    <h1>DocIngestClassify</h1>
+    <nav>
+      <a routerLink="/admin" routerLinkActive="active">Dashboard</a>
+      <a routerLink="/admin/files" routerLinkActive="active">List of Files</a>
+      <!-- Create User Button at Bottom -->
+      <div class="sidebar-footer">
+        <button class="btn-create-user" (click)="openCreateUserModal()">Create User</button>
+      </div>
+    </nav>
+  </aside>
+
+  <main class="main-panel">
+    <header class="admin-header">
+      <h2>Welcome, {{ name }}</h2>
+      <button class="logout-btn" (click)="logout()">Logout</button>
+    </header>
+
+    <section *ngIf="router.url === '/admin'" class="dashboard-section">
+      <div class="charts">
+        <div class="chart-card"><canvas #barCanvas></canvas></div>
+        <div class="chart-card"><canvas #lineCanvas></canvas></div>
+        <div class="chart-card"><canvas #doughnutCanvas></canvas></div>
+        <div class="chart-card"><canvas #statusPieCanvas></canvas></div>
+        <div class="chart-card"><canvas #typeBarCanvas></canvas></div>
+        <div class="chart-card"><canvas #userFileCanvas></canvas></div>
+      </div>
+    </section>
+
+    <section *ngIf="router.url === '/admin/users'">
+      <h3 *ngIf="!selectedUser">User List</h3>
+      <div class="user-table-container" *ngIf="!selectedUser">
+        <table>
+          <tr>
+            <th>Name</th>
+            <th>Email</th>
+            <th>Last Login</th>
+            <th>Action</th>
+          </tr>
+          <tr *ngFor="let u of paginatedUsers">
+            <td>{{ u.name }}</td>
+            <td>{{ u.email }}</td>
+            <td>{{ u.lastLogin }}</td>
+            <td><button (click)="selectUser(u)">View Data</button></td>
+          </tr>
+        </table>
+
+        <div class="pagination-controls">
+          <button (click)="prevPage()" [disabled]="currentPage === 1">Previous</button>
+          <span>Page {{ currentPage }} / {{ totalPages }}</span>
+          <button (click)="nextPage()" [disabled]="currentPage === totalPages">Next</button>
+        </div>
+      </div>
+
+      <div class="user-detail-panel" *ngIf="selectedUser">
+        <div class="panel-header">
+          <h4>Files of {{ selectedUser.name }}</h4>
+          <button class="close-btn" (click)="closeDetails()">Close</button>
+        </div>
+        <table>
+          <tr>
+            <th>Filename</th>
+            <th>Type</th>
+            <th>Status</th>
+            <th>Last Updated</th>
+          </tr>
+          <tr *ngFor="let file of selectedUser.files">
+            <td>{{ file.name }}</td>
+            <td>{{ file.type || 'PDF' }}</td>
+            <td [ngClass]="{
+              ingested: file.status === 'Ingested',
+              routed: file.status === 'Routed',
+              extracted: file.status === 'Extracted',
+              classified: file.status === 'Classified'
+            }">
+              {{ file.status }}
+            </td>
+            <td>{{ file.lastUpdated }}</td>
+          </tr>
+        </table>
+      </div>
+    </section>
+
+    <section *ngIf="router.url === '/admin/files'">
+      <app-adminfiles></app-adminfiles>
+    </section>
+  </main>
+
+  <!-- Create User Modal -->
+  <div class="modal-backdrop" *ngIf="showCreateUser">
+    <div class="modal-box">
+      <h3>Create New User</h3>
+      <form (ngSubmit)="createUser()" #createUserForm="ngForm">
+        <label>Email:</label>
+        <input
+          type="email"
+          required
+          [(ngModel)]="newUser.email"
+          name="email"
+          (ngModelChange)="validateUserForm()"
+        />
+        <div class="error" *ngIf="emailError">{{ emailError }}</div>
+
+        <label>Role:</label>
+        <select [(ngModel)]="newUser.role" name="role">
+          <option value="user">User</option>
+          <option value="admin">Admin</option>
+        </select>
+
+        <label>Password:</label>
+        <input
+          type="text"
+          required
+          [(ngModel)]="newUser.password"
+          name="password"
+          (ngModelChange)="validateUserForm()"
+        />
+        <button type="button" (click)="generatePassword()">Suggest Password</button>
+        <div class="error" *ngIf="passwordError">{{ passwordError }}</div>
+
+        <div class="modal-actions">
+          <button
+            type="submit"
+            class="btn-save"
+            [disabled]="!formValid"
+          >
+            Create
+          </button>
+          <button
+            type="button"
+            class="btn-cancel"
+            (click)="closeCreateUserModal()"
+          >
+            Cancel
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>

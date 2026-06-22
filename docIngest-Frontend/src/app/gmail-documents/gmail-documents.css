@@ -1,0 +1,126 @@
+.popup-container {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background: rgba(0,0,0,0.5);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 9999;
+}
+
+.popup-box {
+  background: #fff;
+  padding: 25px;
+  border-radius: 14px;
+  width: 90%;
+  max-width: 700px;
+  max-height: 80vh;
+  overflow-y: auto;
+  box-shadow: 0 0 15px rgba(0,0,0,0.3);
+  position: relative;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  display: flex;
+  flex-direction: column;
+}
+
+.close-btn {
+  position: absolute;
+  top: 12px;
+  right: 16px;
+  font-size: 24px;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  line-height: 1;
+}
+
+.error-msg {
+  color: #b00020;
+  font-weight: 600;
+  margin: 12px 0;
+}
+
+.auth-instruction {
+  font-style: italic;
+  color: #333;
+  margin-bottom: 15px;
+}
+
+.attachments-container {
+  display: flex;
+  gap: 30px;
+  margin-top: 10px;
+}
+
+.left-side, .right-side {
+  flex: 1;
+  border: 1px solid #ddd;
+  border-radius: 10px;
+  padding: 15px;
+  overflow-y: auto;
+  max-height: 400px;
+}
+
+.left-side h4, .right-side h4 {
+  margin-top: 0;
+  margin-bottom: 10px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 600;
+}
+
+.gmail-icon {
+  width: 24px;
+  height: 24px;
+}
+
+.left-side ul, .right-side ul {
+  list-style: none;
+  padding-left: 0;
+  margin: 0;
+}
+
+.left-side li, .right-side li {
+  margin-bottom: 8px;
+  font-size: 14px;
+}
+
+.upload-btn {
+  margin-top: 15px;
+  padding: 8px 16px;
+  background: #d93025;
+  color: white;
+  font-weight: 600;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+.upload-btn:disabled {
+  background: #aaa;
+  cursor: not-allowed;
+}
+
+.upload-btn:hover:not(:disabled) {
+  background: #a1271b;
+}
+
+.status-uploaded {
+  color: green;
+  font-weight: 600;
+}
+
+.status-failed {
+  color: #b00020;
+  font-weight: 600;
+}
+
+.status-pending {
+  color: orange;
+  font-weight: 600;
+}

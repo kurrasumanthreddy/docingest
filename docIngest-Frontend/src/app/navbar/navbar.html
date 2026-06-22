@@ -1,0 +1,24 @@
+<nav class="upload-navbar">
+  <!-- Left: Logo only -->
+  <div class="upload-left">
+    <div class="upload-logo" (click)="navigateToLanding()">DocIngestClassify</div>
+  </div>
+
+  <!-- Right: User section -->
+   <button class="upload-nav-btn" (click)="navigateToList()">← User List</button>
+  <div class="upload-profile" *ngIf="userName; else showLogin" (click)="toggleDropdown()">
+
+    <span class="username">
+      <span class="material-icons user-icon">account_circle</span>
+      {{ userName }}
+    </span>
+    <div class="dropdown-menu" *ngIf="dropdownOpen">
+      <button class="upload-nav-btn logout-btn" (click)="logout($event)">Logout</button>
+    </div>
+  </div>
+
+  <!-- Show login if not logged in -->
+  <ng-template #showLogin>
+    <button class="upload-nav-btn" (click)="navigateLogin()">Login</button>
+  </ng-template>
+</nav>
